@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ape Ascent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="status-bar">
+            <div id="energy-bar-container">
+                Energie: <span id="energy-value">100</span>%
+                <div id="energy-bar"></div>
+            </div>
+            <div id="inventory-display">
+                Inventar: <span id="item-count">0</span>
+            </div>
+        </div>
+
+        <div id="skyline">
+            <div id="building">
+                <div id="boss">👺</div>
+                <div id="ape">🐒</div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button id="up-btn">⬆️ HOCH</button>
+            <button id="down-btn">⬇️ RUNTER</button>
+            <button id="left-btn">⬅️ LINKS</button>
+            <button id="right-btn">➡️ RECHTS</button>
+            <button id="smash-btn">💥 EINSCHLAGEN</button>
+        </div>
+
+        <div id="overlay" style="display:none;">
+            <div id="overlay-content">
+                <h2 id="overlay-title">SPIEL VORBEI!</h2>
+                <p id="overlay-message"></p>
+                <div id="final-inventory"></div>
+                <button id="reset-btn">🔄 NEUSTARTEN</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

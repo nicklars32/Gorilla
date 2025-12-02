@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #222;
+}
+
+#game-container {
+    width: 350px;
+    height: 600px;
+    border: 5px solid #000;
+    background-color: #5d98d2; /* Hellblauer Himmel */
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Status Bar --- */
+#status-bar {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    position: relative;
+    z-index: 10;
+}
+
+#energy-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#energy-bar {
+    width: 80px;
+    height: 10px;
+    background-color: red;
+    border-radius: 5px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+/* --- Spielfeld (Hochhaus) --- */
+#skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#building {
+    width: 80%;
+    height: 100%;
+    background-color: #4f4f4f; /* Gebäude-Farbe */
+    margin: 0 auto;
+    position: relative;
+    border-top: 5px solid gold;
+}
+
+.window {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background-color: #a0d4ec; /* Fensterfarbe (hell) */
+    border: 2px solid #333;
+}
+
+.smashed {
+    background-color: #a02020 !important; /* Eingeschlagenes Fenster */
+    border-color: #a02020 !important;
+}
+
+/* --- Charaktere --- */
+#ape {
+    font-size: 30px;
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 15px); /* Startposition */
+    transition: left 0.1s, bottom 0.1s;
+    z-index: 5;
+}
+
+#boss {
+    font-size: 30px;
+    position: absolute;
+    top: -30px; /* Auf dem Dach */
+    left: calc(50% - 15px);
+    z-index: 5;
+}
+
+.falling-item {
+    position: absolute;
+    font-size: 20px;
+    color: red;
+    animation: fall 1.5s linear forwards;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to { transform: translateY(650px); opacity: 0; }
+}
+
+/* --- Steuerung --- */
+#controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+#controls button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+/* --- Overlay --- */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#overlay-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 80%;
+}
+
+#reset-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#final-inventory p {
+    margin: 5px 0;
+    text-align: left;
+    font-size: 14px;
+}
